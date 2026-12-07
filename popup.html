@@ -83,41 +83,20 @@
 </head>
 <body>
   <h1>AlwaysCC</h1>
-  
+
   <div class="form-group">
-    <label for="subtitle-preference">Preferred Subtitle:</label>
-    <select id="subtitle-preference">
-      <option value="English (auto-generated)">English (auto-generated)</option>
-      <option value="English">English</option>
-      <optgroup label="Auto-translate">
-        <option value="auto-translate:Spanish">Auto-translate: Spanish</option>
-        <option value="auto-translate:French">Auto-translate: French</option>
-        <option value="auto-translate:German">Auto-translate: German</option>
-        <option value="auto-translate:Arabic">Auto-translate: Arabic</option>
-        <option value="auto-translate:Chinese">Auto-translate: Chinese</option>
-      </optgroup>
-      <option value="custom">Custom...</option>
-    </select>
+    <label for="languages">Languages (priority order):</label>
+    <input type="text" id="languages" placeholder="en, de">
+    <div class="note">Codes like en, de, ja. If the video's spoken language is in the list, it is used; otherwise the first one.</div>
   </div>
 
-  <div class="custom-option" id="custom-option-container" style="display: none;">
-    <label for="custom-subtitle">Enter custom subtitle name:</label>
-    <input type="text" id="custom-subtitle" placeholder="Exactly as shown in YouTube menu">
+  <div class="form-group">
+    <label><input type="checkbox" id="prefer-manual"> Prefer manual captions over auto-generated</label>
   </div>
 
-  <div class="presets">
-    <label>Common options:</label>
-    <div>
-      <button class="preset-btn" data-value="Spanish (auto-generated)">Spanish auto</button>
-      <button class="preset-btn" data-value="French (auto-generated)">French auto</button>
-      <button class="preset-btn" data-value="German (auto-generated)">German auto</button>
-      <button class="preset-btn" data-value="Japanese (auto-generated)">Japanese auto</button>
-    </div>
-    <div style="margin-top: 5px;">
-      <button class="preset-btn" data-value="auto-translate:Russian">Translate to Russian</button>
-      <button class="preset-btn" data-value="auto-translate:Japanese">Translate to Japanese</button>
-      <button class="preset-btn" data-value="auto-translate:Portuguese">Translate to Portuguese</button>
-    </div>
+  <div class="form-group">
+    <label for="translate-to">Auto-translate to (fallback, optional):</label>
+    <input type="text" id="translate-to" placeholder="e.g. en">
   </div>
 
   <div class="form-group">
@@ -125,12 +104,8 @@
     <div class="status" id="status"></div>
   </div>
 
-  <div class="note">
-    <p>Note: The subtitle name must match exactly as it appears in YouTube's menu.</p>
-  </div>
-
   <div class="footer">
-    <p>Version 1.0 - Initial Firefox release with auto-translate support</p>
+    <p>Version 1.1</p>
   </div>
 
   <script src="popup.js"></script>
